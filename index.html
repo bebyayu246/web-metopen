@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAware Survey — Kesadaran Keamanan Siber E-commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<!-- Link to external premium stylesheet with cache buster -->
+<link rel="stylesheet" href="style.css?v=1.0.1">
+<!-- Inline fallback to ensure overlays/modals are hidden by default while loading -->
+<style>
+  .modal-overlay, .success-overlay {
+    display: none !important;
+  }
+  .modal-overlay.show, .success-overlay.show {
+    display: flex !important;
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-logo" onclick="goTo('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Cyber<span>Aware</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goTo('home')">Beranda</button>
+    <button class="nav-btn" onclick="goTo('survey')">Survei</button>
+    <button class="nav-btn" onclick="clickAdminNav()">Dashboard</button>
+  </div>
+</nav>
+
+<!-- ===== SCREEN: HOME ===== -->
+<div class="screen active" id="screen-home">
+  <div class="hero">
+    <div class="badge"><span class="badge-dot"></span> Universitas Muhammadiyah Yogyakarta</div>
+    <!-- Futuristic glowing title -->
+    <div class="cyber-subtitle">Cybersecurity Awareness</div>
+    <h1>Evaluasi <span class="hl">Kesadaran Siber</span><br>Pengguna <span class="hl2">E-commerce</span></h1>
+    <p class="hero-desc">
+      Survei berbasis instrumen HAIS-Q untuk menganalisis tingkat kesadaran keamanan siber pengguna aktif e-commerce Indonesia terhadap serangan phishing menggunakan model KAB (Knowledge, Attitude, Behavior).
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="stat-responden">0</div><div class="stat-label">Responden</div></div>
+      <div class="stat"><div class="stat-num">18</div><div class="stat-label">Pertanyaan</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Dimensi KAB</div></div>
+    </div>
+    <div style="display: flex; gap: 12px; margin-bottom: 40px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn-primary" onclick="startSurvey()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Mulai Survei
+      </button>
+      <button class="btn-secondary" style="margin-left: 0;" onclick="clickAdminNav()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard Admin
+      </button>
+    </div>
+    <div class="kab-pills">
+      <span class="pill pill-K">📘 Knowledge — Pengetahuan</span>
+      <span class="pill pill-A">💚 Attitude — Sikap</span>
+      <span class="pill pill-B">🎯 Behavior — Perilaku</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: SURVEY ===== -->
+<div class="screen" id="screen-survey">
+  <div class="survey-wrap">
+    <div class="progress-header">
+      <span class="section-badge sec-demo" id="section-label">Data Demografis</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      <span class="progress-text" id="progress-text">0 / 18</span>
+    </div>
+    <div id="question-container"></div>
+    <div class="survey-nav">
+      <button class="btn-nav btn-back" id="btn-back" onclick="prevQ()">← Kembali</button>
+      <button class="btn-nav btn-next" id="btn-next" onclick="nextQ()">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: RESULTS ===== -->
+<div class="screen" id="screen-results">
+  <div class="results-wrap">
+    <div class="results-header">
+      <h2>Hasil Survei Anda 🎯</h2>
+      <p>Analisis tingkat kesadaran keamanan siber berdasarkan model KAB</p>
+    </div>
+
+    <!-- Personal Incident Alert Box -->
+    <div id="personal-incident-alert"></div>
+
+    <div class="scores-grid" id="scores-grid"></div>
+    <div class="overall-card" id="overall-card"></div>
+    <div class="rekomendasi-section">
+      <h3>💡 Rekomendasi Personal</h3>
+      <div class="rekom-list" id="rekom-list"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" onclick="startSurvey()">
+        Isi Survei Lagi
+      </button>
+      <button class="btn-secondary" onclick="goTo('home')">← Beranda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN: ADMIN LOGIN GATEWAY ===== -->
+<div class="screen" id="screen-admin-login">
+  <div class="login-card">
+    <div class="lock-icon">🔒</div>
+    <h3 class="login-title">Akses Khusus Admin</h3>
+    <p class="login-subtitle">Masukkan PIN Keamanan untuk memverifikasi identitas Anda dan melindungi privasi responden.</p>
+    <input type="password" class="pin-input" id="admin-pin-field" placeholder="••••••" maxlength="8" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+    <div class="error-msg" id="login-error">PIN Keamanan Salah! Coba lagi.</div>
+    <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="verifyAdminPin()">
+      Buka Dashboard Admin
+    </button>
+  </div>
+</div>
+
+<!-- ===== SCREEN: ADMIN DASHBOARD ===== -->
+<div class="screen" id="screen-admin">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div class="admin-title-area">
+        <h2>📊 Dashboard Panel Peneliti</h2>
+        <p>Rekap data responden, analisis skor KAB, dan visualisasi statistik real-time</p>
+      </div>
+      <div class="admin-quick-actions">
+        <button class="btn-action-red" onclick="triggerClearAll()">🗑️ Reset Database</button>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Tabs for Admin -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" id="tab-btn-ringkasan" onclick="switchAdminTab('ringkasan')">Ringkasan & Grafik</button>
+      <button class="tab-btn" id="tab-btn-pertanyaan" onclick="switchAdminTab('pertanyaan')">Analisis Pertanyaan</button>
+      <button class="tab-btn" id="tab-btn-laporan" onclick="switchAdminTab('laporan')">Laporan Riset Metopen</button>
+    </div>
+
+    <!-- TAB PANEL 1: RINGKASAN & GRAFIK -->
+    <div class="tab-content active" id="panel-ringkasan">
+      <div class="stats-row" id="admin-stats"></div>
+      
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Rata-rata Skor per Dimensi KAB</div>
+          <div class="bar-chart" id="kab-bars"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Distribusi Kategori Kesadaran</div>
+          <div class="donut-wrap" id="donut-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Respondents Table Section -->
+      <div class="table-card">
+        <div class="table-header-row">
+          <div class="chart-title" style="margin-bottom:0">Database Responden (Detail Privasi Dilindungi)</div>
+          <button class="btn-export" onclick="exportCSV()">⬇ Ekspor ke CSV</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <input type="text" class="search-input" id="admin-search" placeholder="Cari berdasarkan nama..." oninput="filterResponses()">
+          <select class="select-filter" id="filter-usia" onchange="filterResponses()">
+            <option value="">Semua Usia</option>
+            <option value="Di bawah 18 tahun">Di bawah 18 tahun</option>
+            <option value="18 – 24 tahun">18 – 24 tahun</option>
+            <option value="25 – 34 tahun">25 – 34 tahun</option>
+            <option value="35 – 44 tahun">35 – 44 tahun</option>
+            <option value="45 tahun ke atas">45 tahun ke atas</option>
+          </select>
+          <select class="select-filter" id="filter-platform" onchange="filterResponses()">
+            <option value="">Semua Platform</option>
+            <option value="Shopee">Shopee</option>
+            <option value="Tokopedia">Tokopedia</option>
+            <option value="Lazada">Lazada</option>
+            <option value="Bukalapak">Bukalapak</option>
+            <option value="TikTok Shop">TikTok Shop</option>
+          </select>
+          <select class="select-filter" id="filter-kategori" onchange="filterResponses()">
+            <option value="">Semua Kategori</option>
+            <option value="Baik">Baik</option>
+            <option value="Cukup">Cukup</option>
+            <option value="Rendah">Rendah</option>
+          </select>
+        </div>
+
+        <div class="table-scroll">
+          <div id="resp-table"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB PANEL 2: DETAILED QUESTION ANALYSIS -->
+    <div class="tab-content" id="panel-pertanyaan">
+      <div class="grid-questions-analysis" id="questions-analysis-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- TAB PANEL 3: AUTO NARRATIVE RESEARCH REPORT -->
+    <div class="tab-content" id="panel-laporan">
+      <div class="report-card">
+        <div class="report-meta">
+          <span>DOKUMEN PENELITIAN: METODOLOGI PENELITIAN</span>
+          <span id="report-date-meta">30 Mei 2026</span>
+        </div>
+        <div class="report-paper" id="report-paper-content">
+          <!-- Rendered dynamically -->
+        </div>
+        <div style="text-align: right;">
+          <button class="btn-print" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak Laporan Riset / PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== RESPONDENT DETAIL MODAL (GLASSMORPHISM) ===== -->
+<div class="modal-overlay" id="detail-modal" onclick="if(event.target===this) closeDetailModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">📄 Form Jawaban Detail Responden</h3>
+      <button class="btn-close" onclick="closeDetailModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body-content">
+      <!-- Generated dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-icon">✓</div>
+  <div class="success-title">Terima Kasih!</div>
+  <div class="success-desc">Jawaban Anda telah tersimpan secara anonim. Menampilkan hasil analisis kesadaran keamanan siber Anda...</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-names">Penelitian Oleh: Beby Ayu Verananda (246) &amp; Nurul Najat Mony (042)</div>
+  <div class="footer-meta">Program Studi Teknologi Informasi — Tugas Metodologi Penelitian &copy; 2026</div>
+</footer>
+
+<!-- Link to external logic script -->
+<!-- Firebase App (the core Firebase SDK compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<!-- Firebase Firestore (the database SDK compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
